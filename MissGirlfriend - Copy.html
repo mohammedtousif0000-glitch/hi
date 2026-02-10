@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Miss Girlfriend 💖</title>
+
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 90%;
+    position: relative;
+}
+
+img {
+    width: 240px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    position: relative;
+    height: 140px;
+}
+
+button {
+    padding: 12px 26px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background: #888;
+    color: white;
+    position: absolute;
+}
+
+#funnyText {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #444;
+    min-height: 24px;
+}
+
+.loveMessage {
+    font-size: 20px;
+    color: #ff2f5b;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img id="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+    <h1 id="question">
+        Miss Girlfriend💕<br>
+        Will you be my Valentine?
+    </h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="funnyText"></div>
+    <div id="loveText" class="loveMessage"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const gif = document.getElementById("gif");
+const funnyText = document.getElementById("funnyText");
+const loveText = document.getElementById("loveText");
+
+const funnyMessages = [
+    "Sharam 😳",
+    "Shame is not coming for you 😭",
+    "Tell off… you hate me 💔",
+    "Tell off ya Tell off 🥲",
+    "i know u hate me💔",
+    "do ya do little sharam u do 😂"
+];
+
+let lastMessage = -1;
+
+function randomFunnyMessage() {
+    let index;
+    do {
+        index = Math.floor(Math.random() * funnyMessages.length);
+    } while (index === lastMessage);
+    lastMessage = index;
+    funnyText.textContent = funnyMessages[index];
+}
+
+function moveNoButtonSmooth() {
+    const container = document.querySelector(".container");
+
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.transition = "left 0.25s ease, top 0.25s ease";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    randomFunnyMessage();
+}
+
+// Desktop hover
+noBtn.addEventListener("mouseenter", moveNoButtonSmooth);
+
+// Mobile smooth escape when finger gets close
+document.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    const rect = noBtn.getBoundingClientRect();
+
+    const distance = Math.hypot(
+        touch.clientX - (rect.left + rect.width / 2),
+        touch.clientY - (rect.top + rect.height / 2)
+    );
+
+    if (distance < 80) {
+        moveNoButtonSmooth();
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    gif.src = "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif";
+
+    document.getElementById("question").style.display = "none";
+    noBtn.style.display = "none";
+    yesBtn.style.display = "none";
+    funnyText.style.display = "none";
+
+    loveText.innerHTML = `
+    My beautiful miss girlfriend💖<br><br>
+    From the moment you came into my life, everything became brighter and happier.  
+    Your smile is my favorite view and your love is my biggest blessing.  
+    I promise to always make you smile, protect your heart, and love you more every single day Mrs. Awesome🥰💘
+    `;
+});
+</script>
+
+</body>
+</html>
